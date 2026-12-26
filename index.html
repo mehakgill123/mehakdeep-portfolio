@@ -1,0 +1,1525 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Portfolio of Mehakdeep Kaur — Mobile App Developer and MCA student at Guru Nanak Dev University, Amritsar." />
+    <link rel="icon" href="data:," />
+    <title>Mehakdeep Kaur — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Caveat:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        --ink:#3d2c4e;
+        --ink-soft:#5b4a6e;
+        --muted:#75678a;
+        --paper:#fffafc;
+        --lavender:#efe8ff;
+        --lavender-deep:#7c5cbf;
+        --mint:#dff5ec;
+        --teal:#1f7a6d;
+        --peach:#ffe7d6;
+        --coral:#e85d4a;
+        --pink:#ffd9e8;
+        --butter:#fff0bd;
+        --sky:#d9efff;
+        --line:#e7dcf2;
+        --card:#ffffff;
+        --shadow:0 18px 40px rgba(93,64,140,.13);
+        --radius:26px;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+        color:var(--ink);
+        background:
+          radial-gradient(720px 460px at 88% -6%, #ffe3ef 0%, transparent 62%),
+          radial-gradient(680px 520px at -12% 22%, #e2f4ff 0%, transparent 60%),
+          radial-gradient(760px 560px at 108% 62%, #e6f8ee 0%, transparent 62%),
+          var(--paper);
+        line-height:1.6;
+        overflow-x:hidden;
+      }
+      h1,h2,h3,.display{font-family:"Baloo 2","Nunito Sans",system-ui,sans-serif;line-height:1.12;margin:0}
+      p{margin:0}
+      a{color:inherit}
+      img,svg{display:block;max-width:100%}
+      .wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+      section{scroll-margin-top:104px}
+
+      /* ---------- Nav ---------- */
+      .nav{
+        position:sticky;top:14px;z-index:50;
+        display:flex;align-items:center;gap:18px;
+        margin-top:14px;padding:10px 12px 10px 18px;
+        background:rgba(255,255,255,.82);
+        -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+        border:2px solid var(--line);border-radius:999px;
+        box-shadow:0 10px 28px rgba(93,64,140,.10);
+      }
+      .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.12rem;white-space:nowrap}
+      .brand-mark{
+        width:38px;height:38px;border-radius:13px;flex:none;
+        display:grid;place-items:center;color:#fff;font-size:1rem;
+        background:linear-gradient(135deg,var(--lavender-deep),#b388e6 55%,#ff9db1);
+        box-shadow:inset 0 -3px 0 rgba(61,44,78,.18);
+        transition:transform .35s cubic-bezier(.34,1.8,.5,1);
+      }
+      .brand:hover .brand-mark{transform:rotate(-8deg) scale(1.07)}
+      .nav-links{display:flex;gap:4px;margin-left:auto}
+      .nav-links a{
+        text-decoration:none;font-weight:800;font-size:.95rem;color:var(--ink-soft);
+        padding:8px 14px;border-radius:999px;transition:background .2s,color .2s;
+      }
+      .nav-links a:hover{background:var(--lavender);color:var(--ink)}
+      .btn{
+        display:inline-flex;align-items:center;gap:9px;
+        font-family:"Baloo 2",sans-serif;font-weight:700;font-size:1rem;
+        text-decoration:none;border-radius:999px;padding:11px 22px;
+        border:2px solid var(--ink);cursor:pointer;
+        transition:transform .22s cubic-bezier(.34,1.7,.5,1),box-shadow .22s,background .2s;
+      }
+      .btn svg{width:18px;height:18px;flex:none}
+      .btn-primary{background:var(--ink);color:#fff;box-shadow:0 5px 0 #cdbce8}
+      .btn-primary:hover{transform:translateY(-3px) rotate(-.6deg);box-shadow:0 8px 0 #cdbce8}
+      .btn-primary:active{transform:translateY(1px);box-shadow:0 2px 0 #cdbce8}
+      .btn-soft{background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--pink)}
+      .btn-soft:hover{transform:translateY(-3px) rotate(.6deg);box-shadow:0 8px 0 var(--pink)}
+      .btn-small{padding:8px 18px;font-size:.95rem}
+      .nav .btn{margin-left:6px}
+
+      /* ---------- Hero ---------- */
+      .hero{
+        display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;
+        padding:64px 0 30px;position:relative;
+      }
+      .pill{
+        display:inline-flex;align-items:center;gap:9px;
+        background:#fff;border:2px solid var(--line);border-radius:999px;
+        padding:7px 16px 7px 12px;font-weight:800;font-size:.9rem;color:var(--ink-soft);
+        box-shadow:0 6px 16px rgba(93,64,140,.08);
+      }
+      .pill .dot{width:10px;height:10px;border-radius:50%;background:#35b58a;box-shadow:0 0 0 0 rgba(53,181,138,.5);animation:pulse 2.2s infinite}
+      @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(53,181,138,0)}100%{box-shadow:0 0 0 0 rgba(53,181,138,0)}}
+      .hero h1{font-size:clamp(2.9rem,6.4vw,4.6rem);font-weight:800;letter-spacing:-.01em;margin:20px 0 6px}
+      .hero h1 .wave{display:inline-block;transform-origin:72% 78%;animation:wave 2.6s ease-in-out infinite}
+      @keyframes wave{0%,55%,100%{transform:rotate(0)}10%{transform:rotate(16deg)}22%{transform:rotate(-8deg)}34%{transform:rotate(13deg)}45%{transform:rotate(-4deg)}}
+      .hero h1 .name{
+        background:linear-gradient(92deg,var(--lavender-deep),#c05f9e 55%,var(--coral));
+        -webkit-background-clip:text;background-clip:text;color:transparent;
+      }
+      .role{font-family:"Baloo 2",sans-serif;font-size:clamp(1.25rem,2.6vw,1.6rem);font-weight:700;color:var(--teal)}
+      .hero-copy{margin-top:16px;font-size:1.09rem;color:var(--ink-soft);max-width:34rem}
+      .hero-copy strong{color:var(--ink)}
+      .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+      .hero-facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:32px;padding-top:22px;border-top:2px dashed var(--line)}
+      .fact{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.95rem;color:var(--ink-soft)}
+      .fact .chip-ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none}
+      .fact .chip-ico svg{width:18px;height:18px}
+      .ico-lav{background:var(--lavender);color:var(--lavender-deep)}
+      .ico-peach{background:var(--peach);color:var(--coral)}
+      .ico-mint{background:var(--mint);color:var(--teal)}
+      .ico-sky{background:var(--sky);color:#2f6fb2}
+
+      .hero-art{position:relative}
+      .art-card{
+        position:relative;border-radius:38px;overflow:hidden;
+        border:2.5px solid var(--ink);
+        box-shadow:12px 14px 0 var(--pink),var(--shadow);
+        background:linear-gradient(180deg,#f4edff 0%,#ffeef5 58%,#fff6e8 100%);
+        transition:transform .4s cubic-bezier(.34,1.4,.5,1);
+        will-change:transform;
+      }
+      .speech{
+        position:absolute;top:22px;left:22px;z-index:3;max-width:230px;
+        background:#fff;border:2px solid var(--ink);border-radius:18px 18px 18px 4px;
+        padding:10px 15px;font-family:"Baloo 2",sans-serif;font-weight:700;font-size:.98rem;line-height:1.35;
+        box-shadow:4px 5px 0 rgba(61,44,78,.14);
+        animation:bob 4.5s ease-in-out infinite;
+      }
+      @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+      .float-badge{
+        position:absolute;z-index:3;display:flex;align-items:center;gap:8px;
+        background:#fff;border:2px solid var(--ink);border-radius:999px;
+        padding:7px 15px 7px 10px;font-weight:800;font-size:.88rem;
+        box-shadow:4px 5px 0 rgba(61,44,78,.14);
+      }
+      .float-badge svg{width:17px;height:17px}
+      .badge-a{right:-8px;top:86px;color:var(--lavender-deep);animation:bob 5.2s ease-in-out infinite reverse}
+      .badge-b{left:-10px;bottom:64px;color:var(--teal);animation:bob 4.8s ease-in-out infinite .7s}
+      .floaty{animation:floaty 5s ease-in-out infinite}
+      .floaty-slow{animation:floaty 7s ease-in-out infinite reverse}
+      @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+      .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+      @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+      .tail{transform-box:fill-box;transform-origin:12% 92%;animation:wag 2.4s ease-in-out infinite}
+      @keyframes wag{0%,100%{transform:rotate(0)}50%{transform:rotate(-13deg)}}
+      .sparkle{transform-box:fill-box;transform-origin:center;animation:twinkle 2.8s ease-in-out infinite}
+      .sparkle.d1{animation-delay:.7s}.sparkle.d2{animation-delay:1.4s}.sparkle.d3{animation-delay:2s}
+      @keyframes twinkle{0%,100%{transform:scale(.65) rotate(0);opacity:.55}50%{transform:scale(1.12) rotate(22deg);opacity:1}}
+      .vbar{transform-box:fill-box;transform-origin:center;animation:vbar 1.15s ease-in-out infinite}
+      .vbar:nth-child(2){animation-delay:.14s}.vbar:nth-child(3){animation-delay:.28s}
+      .vbar:nth-child(4){animation-delay:.42s}.vbar:nth-child(5){animation-delay:.56s}
+      @keyframes vbar{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+      .cloud{animation:drift 11s ease-in-out infinite alternate}
+      .cloud.c2{animation-duration:14s;animation-delay:-5s}
+      @keyframes drift{from{transform:translateX(-9px)}to{transform:translateX(13px)}}
+
+      /* ---------- Hero: creative intro layer ---------- */
+      .hero::before{
+        content:"";position:absolute;inset:-10px 0;z-index:0;pointer-events:none;
+        background-image:radial-gradient(circle,#cdbce8 2px,transparent 2.6px);
+        background-size:24px 24px;opacity:.42;
+        -webkit-mask-image:radial-gradient(560px 420px at 82% 38%,#000 0%,transparent 72%);
+                mask-image:radial-gradient(560px 420px at 82% 38%,#000 0%,transparent 72%);
+      }
+      .hero > div{position:relative;z-index:1}
+      .doodle{position:absolute;z-index:0;pointer-events:none;line-height:0}
+      .doodle svg{overflow:visible}
+      .doodle-star{top:26px;left:44%;color:#f2b84b;animation:doodle-spin 9s ease-in-out infinite}
+      .doodle-plus{bottom:118px;left:-6px;color:#ff9db1;animation:floaty 4.6s ease-in-out infinite}
+      .doodle-ring{top:8px;right:2%;color:#7db9e8;animation:floaty 6s ease-in-out infinite reverse}
+      .doodle-squig{bottom:26px;left:38%;color:#5fc9a7;animation:doodle-wiggle 5s ease-in-out infinite}
+      @keyframes doodle-spin{0%,100%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(16deg) scale(1.14)}}
+      @keyframes doodle-wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-5px)}}
+      .pill{flex-wrap:wrap;row-gap:2px}
+      .greeting{display:inline-block;min-width:6.9em;color:var(--lavender-deep);transition:opacity .28s,transform .28s}
+      .greeting.swap-out,.role-word.swap-out{opacity:0;transform:translateY(7px) rotate(-2deg)}
+      .pill .pill-sep{color:#cdbce8}
+      .hero h1{font-size:clamp(2.85rem,5.2vw,4.05rem);margin:22px 0 10px;letter-spacing:-.015em}
+      .hi-line{display:block;font-size:.5em;font-weight:700;color:var(--ink);margin-bottom:2px}
+      .hero h1 .name{background:none;-webkit-background-clip:initial;background-clip:initial;color:inherit;white-space:nowrap}
+      .name .ltr{
+        display:inline-block;cursor:default;
+        animation:ltr-pop .55s cubic-bezier(.34,1.9,.5,1) backwards;
+        animation-delay:calc(var(--i) * 38ms + 80ms);
+        transition:transform .25s cubic-bezier(.34,2,.5,1);
+      }
+      .name .ltr:hover{transform:translateY(-9px) rotate(-6deg) scale(1.09)}
+      @keyframes ltr-pop{from{opacity:0;transform:translateY(30px) rotate(7deg) scale(.7)}to{opacity:1;transform:none}}
+      .name .ltr:nth-child(1){color:var(--lavender-deep)}
+      .name .ltr:nth-child(2){color:#c05f9e}
+      .name .ltr:nth-child(3){color:var(--coral)}
+      .name .ltr:nth-child(4){color:#d98a1f}
+      .name .ltr:nth-child(5){color:var(--teal)}
+      .name .ltr:nth-child(6){color:#2f6fb2}
+      .name .ltr:nth-child(7){color:var(--lavender-deep)}
+      .name .ltr:nth-child(8){color:#c05f9e}
+      .name .ltr:nth-child(9){color:var(--coral)}
+      .surname{position:relative;display:inline-block;color:var(--ink);white-space:nowrap}
+      .surname .squiggle{position:absolute;left:0;bottom:-.16em;width:100%;height:.22em;overflow:visible}
+      .surname .squiggle path{
+        fill:none;stroke:var(--coral);stroke-width:5;stroke-linecap:round;
+        stroke-dasharray:220;stroke-dashoffset:220;
+        animation:squiggle-draw .7s ease .55s forwards;
+      }
+      @keyframes squiggle-draw{to{stroke-dashoffset:0}}
+      .build-line{
+        margin-top:14px;font-family:"Baloo 2",sans-serif;font-weight:700;
+        font-size:clamp(1.12rem,2.3vw,1.38rem);color:var(--ink-soft);line-height:1.5;
+      }
+      .role-word{
+        display:inline-block;padding:1px 16px 3px;border:2px solid var(--ink);border-radius:999px;
+        background:var(--mint);color:var(--teal);transform:rotate(-1.4deg);
+        box-shadow:3px 4px 0 rgba(61,44,78,.15);white-space:nowrap;
+        transition:opacity .28s,transform .28s,background .35s,color .35s;
+      }
+      .hero-copy{margin-top:18px}
+      .hero-copy .what-if{font-family:"Caveat",cursive;font-size:1.32em;font-weight:700;color:#c24a35}
+      .hero-ctas{align-items:center}
+      .cta-note{
+        display:inline-flex;align-items:center;gap:5px;transform:rotate(-3deg);
+        font-family:"Caveat",cursive;font-weight:700;font-size:1.42rem;color:#c24a35;line-height:1;
+      }
+      .cta-note svg{width:26px;height:26px;animation:note-bob 1.8s ease-in-out infinite}
+      @keyframes note-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(4px) rotate(-7deg)}}
+      .hero-facts{gap:12px;border-top:none;padding-top:4px}
+      .fact{
+        background:#fff;border:2px solid var(--line);border-radius:17px;
+        padding:9px 15px 9px 10px;box-shadow:3px 4px 0 rgba(93,64,140,.09);
+        transition:transform .28s cubic-bezier(.34,1.8,.5,1),border-color .25s;
+      }
+      .fact:nth-child(odd){transform:rotate(-1.3deg)}
+      .fact:nth-child(even){transform:rotate(1.2deg)}
+      .fact:hover{transform:rotate(0) translateY(-4px);border-color:#d9c8f2}
+      .speech{cursor:pointer;text-align:left;color:var(--ink);max-width:248px;transition:box-shadow .25s,transform .25s;animation:none;transform:rotate(-1.2deg)}
+      .speech:hover{box-shadow:6px 8px 0 rgba(61,44,78,.18);transform:rotate(0) scale(1.03)}
+      .speech:focus-visible{outline:3px solid var(--lavender-deep);outline-offset:3px}
+      .speech small{
+        display:block;margin-top:3px;font-family:"Caveat",cursive;font-weight:700;
+        font-size:1.08rem;line-height:1;color:#c24a35;
+      }
+      .speech .speech-text{transition:opacity .22s}
+      .speech .speech-text.swap-out{opacity:0}
+      .badge-c{right:16px;bottom:16px;color:#b03a63;transform:rotate(-3deg);animation:bob 5.6s ease-in-out infinite .4s}
+      .art-card{cursor:pointer}
+      .burst-particle{
+        position:absolute;z-index:6;pointer-events:none;line-height:1;
+        transform:translate(-50%,-50%);will-change:transform,opacity;
+      }
+      @media (max-width:680px){
+        .hero::before{opacity:.22;-webkit-mask-image:radial-gradient(420px 520px at 50% 82%,#000 0%,transparent 72%);mask-image:radial-gradient(420px 520px at 50% 82%,#000 0%,transparent 72%)}
+        .doodle-star{left:auto;right:6%;top:-6px}
+        .doodle-plus,.doodle-squig{display:none}
+        .doodle-ring{right:auto;left:2%;top:-14px}
+        .greeting{min-width:0}
+        .pill{font-size:.86rem}
+        .hero h1{font-size:clamp(2.55rem,12.4vw,3.4rem)}
+        .role-word{white-space:normal;text-align:center}
+        .cta-note{font-size:1.3rem}
+        .fact{font-size:.9rem;padding:8px 12px 8px 9px}
+        .badge-c{right:10px;bottom:12px;font-size:.82rem}
+        .speech{max-width:205px}
+      }
+
+      /* ---------- Marquee ---------- */
+      .marquee{
+        margin:44px 0 6px;overflow:hidden;
+        border-block:2px solid var(--line);
+        background:rgba(255,255,255,.55);
+        -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+                mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+      }
+      .marquee-track{display:flex;width:max-content;animation:scroll 30s linear infinite}
+      .marquee:hover .marquee-track{animation-play-state:paused}
+      @keyframes scroll{to{transform:translateX(-50%)}}
+      .marquee-set{display:flex;align-items:center;gap:38px;padding:15px 19px 15px 19px}
+      .marquee-set span{font-family:"Baloo 2",sans-serif;font-weight:700;font-size:1.02rem;color:var(--ink-soft);white-space:nowrap}
+      .marquee-set i{width:9px;height:9px;border-radius:3px;flex:none;transform:rotate(45deg)}
+      .m-lav{background:#b79ced}.m-pink{background:#ff9db1}.m-mint{background:#5fc9a7}.m-butter{background:#f2c94c}.m-sky{background:#7db9e8}
+
+      /* ---------- Sections ---------- */
+      .section{padding:74px 0 10px}
+      .section-head{max-width:44rem;margin-bottom:36px}
+      .kicker{
+        display:inline-flex;align-items:center;gap:8px;
+        font-family:"Baloo 2",sans-serif;font-weight:700;font-size:.92rem;
+        padding:5px 15px;border-radius:999px;border:2px solid var(--ink);
+        box-shadow:3px 3px 0 rgba(61,44,78,.16);margin-bottom:16px;background:#fff;
+      }
+      .kicker svg{width:16px;height:16px}
+      .k-lav{color:var(--lavender-deep)} .k-coral{color:var(--coral)}
+      .k-teal{color:var(--teal)} .k-blue{color:#2f6fb2}
+      .section-head h2{font-size:clamp(2rem,4.4vw,2.9rem);font-weight:800}
+      .section-head p{margin-top:12px;color:var(--ink-soft);font-size:1.06rem}
+
+      /* Entrance animation only — content is visible even without JS or scrolling. */
+      @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+      .reveal{animation:rise .8s cubic-bezier(.22,1,.36,1) backwards}
+      .reveal.d1{animation-delay:.1s}.reveal.d2{animation-delay:.2s}.reveal.d3{animation-delay:.3s}
+
+      /* ---------- About bento ---------- */
+      .bento{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:20px}
+      .card{
+        background:var(--card);border:2px solid var(--line);border-radius:var(--radius);
+        padding:28px;box-shadow:0 10px 26px rgba(93,64,140,.07);
+        transition:transform .3s cubic-bezier(.34,1.5,.5,1),box-shadow .3s,border-color .3s;
+      }
+      .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#d9c8f2}
+      .card h3{font-size:1.32rem;font-weight:800;margin-bottom:9px}
+      .card p{color:var(--ink-soft)}
+      .card p strong{color:var(--ink)}
+      .card .card-ico{
+        width:52px;height:52px;border-radius:17px;display:grid;place-items:center;margin-bottom:16px;
+        transition:transform .35s cubic-bezier(.34,1.9,.5,1);
+      }
+      .card:hover .card-ico{transform:rotate(-8deg) scale(1.1)}
+      .card .card-ico svg{width:26px;height:26px}
+      .bento .about-main{grid-row:span 2;background:linear-gradient(160deg,#f6f0ff,#fff 62%)}
+      .about-main p + p{margin-top:12px}
+      .now-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:11px}
+      .now-list li{display:flex;gap:11px;align-items:flex-start;color:var(--ink-soft);font-weight:600}
+      .now-list .tick{
+        flex:none;width:24px;height:24px;border-radius:8px;margin-top:2px;
+        display:grid;place-items:center;background:var(--mint);color:var(--teal);
+      }
+      .now-list .tick svg{width:14px;height:14px}
+      .big-num{font-family:"Baloo 2",sans-serif;font-size:2.5rem;font-weight:800;line-height:1}
+      .stat-row{display:flex;gap:26px;margin-top:16px;flex-wrap:wrap}
+      .stat-row .lbl{font-size:.88rem;font-weight:800;color:var(--muted)}
+      .lang-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+      .chip{
+        font-weight:800;font-size:.88rem;padding:5px 13px;border-radius:999px;
+        background:var(--lavender);color:var(--lavender-deep);
+      }
+      .chip.c-mint{background:var(--mint);color:var(--teal)}
+      .chip.c-peach{background:var(--peach);color:#c24a35}
+      .chip.c-sky{background:var(--sky);color:#2f6fb2}
+      .chip.c-butter{background:var(--butter);color:#8a6d1a}
+      .chip.c-pink{background:var(--pink);color:#b03a63}
+
+      /* ---------- Projects ---------- */
+      .filters{display:flex;flex-wrap:wrap;gap:10px;margin:-8px 0 28px}
+      .filter-btn{
+        font-family:"Baloo 2",sans-serif;font-weight:700;font-size:.97rem;cursor:pointer;
+        padding:8px 20px;border-radius:999px;border:2px solid var(--line);
+        background:#fff;color:var(--ink-soft);
+        transition:all .22s cubic-bezier(.34,1.6,.5,1);
+      }
+      .filter-btn:hover{transform:translateY(-2px);border-color:#cdbce8;color:var(--ink)}
+      .filter-btn.active{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 4px 0 #cdbce8}
+
+      .featured{
+        display:grid;grid-template-columns:1fr 1.1fr;gap:0;overflow:hidden;
+        border:2.5px solid var(--ink);border-radius:34px;background:#fff;
+        box-shadow:10px 12px 0 var(--lavender),var(--shadow);margin-bottom:22px;
+      }
+      .featured-art{
+        position:relative;display:grid;place-items:center;padding:44px 30px;min-height:420px;
+        background:
+          radial-gradient(300px 220px at 18% 12%,#ffe3ef 0%,transparent 65%),
+          radial-gradient(320px 260px at 88% 88%,#d8f3e7 0%,transparent 65%),
+          linear-gradient(165deg,#f1eaff,#e7f6f1);
+      }
+      .phone{
+        width:196px;border-radius:36px;background:#fff;border:3px solid var(--ink);
+        padding:16px 16px 20px;box-shadow:8px 10px 0 rgba(61,44,78,.16);
+        animation:bob 5.5s ease-in-out infinite;
+      }
+      .phone .notch{width:64px;height:7px;border-radius:99px;background:var(--line);margin:0 auto 15px}
+      .phone .avatar-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+      .phone .avatar{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-family:"Baloo 2",sans-serif;font-weight:800;background:linear-gradient(135deg,#b388e6,#ff9db1)}
+      .phone .bar{height:9px;border-radius:99px;background:var(--lavender)}
+      .phone .bar.short{width:56%;margin-top:6px;background:#f3e4f5}
+      .voice-note{
+        display:flex;align-items:center;gap:11px;background:var(--mint);
+        border-radius:18px 18px 18px 5px;padding:13px 15px;margin-bottom:11px;
+      }
+      .voice-note .play{
+        flex:none;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;
+        display:grid;place-items:center;
+      }
+      .voice-note .play svg{width:15px;height:15px;margin-left:2px}
+      .voice-bars{display:flex;align-items:center;gap:3.5px;height:30px}
+      .voice-bars i{width:4.5px;border-radius:99px;background:var(--teal);height:100%;transform-origin:center;animation:vbar 1.15s ease-in-out infinite}
+      .voice-bars i:nth-child(2){animation-delay:.13s}.voice-bars i:nth-child(3){animation-delay:.26s}
+      .voice-bars i:nth-child(4){animation-delay:.39s}.voice-bars i:nth-child(5){animation-delay:.52s}
+      .voice-bars i:nth-child(6){animation-delay:.65s}.voice-bars i:nth-child(7){animation-delay:.78s}
+      .voice-bars i:nth-child(8){animation-delay:.91s}
+      .phone .bubble-line{background:var(--lavender);border-radius:16px 16px 5px 16px;padding:11px 14px}
+      .phone .bubble-line .bar{background:#d9c8f2}
+      .phone .bubble-line .bar.short{background:#e4d7f7}
+      .featured-body{padding:40px 42px}
+      .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:15px}
+      .featured-body h3{font-size:2.1rem;font-weight:800}
+      .featured-body .sub{font-family:"Baloo 2",sans-serif;font-weight:700;color:var(--teal);font-size:1.12rem;margin:3px 0 13px}
+      .featured-body > p{color:var(--ink-soft)}
+      .feature-list{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+      .feature-list li{display:flex;gap:9px;align-items:flex-start;font-weight:700;color:var(--ink-soft);font-size:.97rem}
+      .feature-list svg{flex:none;width:19px;height:19px;margin-top:3px;color:var(--lavender-deep)}
+      .tech-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding-top:20px;border-top:2px dashed var(--line)}
+      .tech{font-size:.86rem;font-weight:800;color:var(--muted);background:#faf6ff;border:1.5px solid var(--line);padding:4px 12px;border-radius:999px}
+
+      .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+      .project{padding:0;overflow:hidden;display:flex;flex-direction:column}
+      .project-art{height:172px;display:grid;place-items:center;position:relative;overflow:hidden}
+      .project-art svg{width:118px;height:118px;transition:transform .4s cubic-bezier(.34,1.7,.5,1)}
+      .project:hover .project-art svg{transform:translateY(-6px) rotate(-3deg) scale(1.06)}
+      .art-peach{background:radial-gradient(240px 160px at 15% 0%,#fff0bd 0%,transparent 65%),linear-gradient(150deg,#ffe7d6,#ffd9e8)}
+      .art-sky{background:radial-gradient(240px 160px at 85% 0%,#dff5ec 0%,transparent 65%),linear-gradient(150deg,#d9efff,#efe8ff)}
+      .art-lav{background:radial-gradient(240px 160px at 15% 100%,#ffd9e8 0%,transparent 65%),linear-gradient(150deg,#efe8ff,#d9efff)}
+      .art-mint{background:radial-gradient(240px 160px at 85% 100%,#fff0bd 0%,transparent 65%),linear-gradient(150deg,#dff5ec,#d9efff)}
+      .live-badge{
+        position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:7px;
+        background:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 13px;
+        font-family:"Baloo 2",sans-serif;font-weight:700;font-size:.85rem;
+      }
+      .live-badge .dot{width:8px;height:8px;border-radius:50%;background:#35b58a;animation:pulse 2.2s infinite}
+      .project-body{padding:26px 28px 28px;display:flex;flex-direction:column;flex:1}
+      .project-body h3{font-size:1.45rem;font-weight:800}
+      .project-body .sub{font-family:"Baloo 2",sans-serif;font-weight:700;color:var(--muted);margin:2px 0 10px}
+      .project-body p{color:var(--ink-soft);flex:1}
+      .project-body .tech-row{margin-top:18px}
+      .project-link{
+        display:inline-flex;align-items:center;gap:7px;margin-top:16px;
+        font-family:"Baloo 2",sans-serif;font-weight:700;font-size:.97rem;
+        color:var(--lavender-deep);text-decoration:none;
+      }
+      .project-link svg{width:17px;height:17px;transition:transform .25s cubic-bezier(.34,1.8,.5,1)}
+      .project-link:hover{text-decoration:underline;text-underline-offset:4px}
+      .project-link:hover svg{transform:translate(2px,-2px)}
+      .project.hide,.featured.hide{display:none}
+      .pop{animation:pop .45s cubic-bezier(.34,1.6,.5,1)}
+      @keyframes pop{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:none}}
+
+      /* ---------- Skills ---------- */
+      .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+      .skill-card .card-ico{margin-bottom:14px}
+      .skill-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+      .skill-chips .chip{font-size:.93rem;padding:7px 15px;transition:transform .25s cubic-bezier(.34,1.9,.5,1)}
+      .skill-chips .chip:hover{transform:translateY(-3px) rotate(-2deg) scale(1.05)}
+
+      /* ---------- Journey ---------- */
+      .journey{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start}
+      .timeline{list-style:none;margin:0;padding:0;position:relative}
+      .timeline::before{
+        content:"";position:absolute;left:13px;top:14px;bottom:14px;width:3px;border-radius:99px;
+        background:repeating-linear-gradient(180deg,#cdbce8 0 9px,transparent 9px 18px);
+      }
+      .timeline li{position:relative;padding:0 0 30px 52px}
+      .timeline li:last-child{padding-bottom:4px}
+      .t-dot{
+        position:absolute;left:0;top:2px;width:29px;height:29px;border-radius:10px;
+        display:grid;place-items:center;border:2px solid var(--ink);background:#fff;
+        box-shadow:3px 3px 0 rgba(61,44,78,.15);
+      }
+      .t-dot svg{width:15px;height:15px}
+      .timeline h3{font-size:1.22rem;font-weight:800}
+      .timeline .when{font-family:"Baloo 2",sans-serif;font-weight:700;font-size:.92rem;margin:1px 0 5px}
+      .timeline p{color:var(--ink-soft)}
+      .side-stack{display:grid;gap:22px}
+      .cert-card{background:linear-gradient(155deg,#fff8e1,#fff 68%)}
+      .cert-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:13px}
+      .cert-list li{display:flex;gap:12px;align-items:center;font-weight:700;color:var(--ink-soft)}
+      .cert-list .medal{flex:none;width:38px;height:38px;border-radius:13px;display:grid;place-items:center}
+      .cert-list .medal svg{width:20px;height:20px}
+      .achieve-card{background:linear-gradient(155deg,#ffeef5,#fff 68%)}
+
+      /* ---------- Contact ---------- */
+      .contact{
+        margin:84px 0 70px;position:relative;overflow:hidden;text-align:center;
+        border:2.5px solid var(--ink);border-radius:38px;
+        padding:64px 30px 58px;
+        background:
+          radial-gradient(420px 260px at 8% 0%,#ffd9e8 0%,transparent 65%),
+          radial-gradient(420px 280px at 95% 100%,#dff5ec 0%,transparent 65%),
+          linear-gradient(160deg,#f3edff,#fff6ec);
+        box-shadow:10px 12px 0 var(--butter),var(--shadow);
+      }
+      .contact h2{font-size:clamp(2.1rem,5vw,3.2rem);font-weight:800;max-width:16em;margin-inline:auto}
+      .contact h2 .hl{background:linear-gradient(transparent 62%,var(--pink) 62%);padding-inline:4px;border-radius:4px}
+      .contact p{margin:16px auto 0;max-width:34rem;color:var(--ink-soft);font-size:1.07rem}
+      .contact-ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:32px}
+      .contact .sparkle-abs{position:absolute;pointer-events:none}
+      footer{
+        display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+        padding:8px 4px 44px;color:var(--muted);font-weight:700;font-size:.94rem;
+      }
+      footer .foot-links{display:flex;gap:22px}
+      footer a{text-decoration:none}
+      footer a:hover{color:var(--lavender-deep);text-decoration:underline;text-underline-offset:4px}
+      .toast{
+        position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+        transform:translate(-50%,80px);z-index:80;
+        background:var(--ink);color:#fff;font-family:"Baloo 2",sans-serif;font-weight:700;
+        padding:12px 24px;border-radius:999px;box-shadow:var(--shadow);
+        opacity:0;transition:transform .45s cubic-bezier(.34,1.6,.5,1),opacity .35s;pointer-events:none;
+        max-width:calc(100vw - 40px);text-align:center;
+      }
+      .toast.show{transform:translate(-50%,0);opacity:1}
+
+      /* ---------- Responsive ---------- */
+      @media (max-width:960px){
+        .hero{grid-template-columns:1fr;gap:44px;padding-top:44px}
+        .hero-art{max-width:540px;width:100%;margin-inline:auto}
+        .bento{grid-template-columns:1fr 1fr}
+        .bento .about-main{grid-column:span 2;grid-row:auto}
+        .featured{grid-template-columns:1fr}
+        .featured-art{min-height:0;padding:40px 24px}
+        .journey{grid-template-columns:1fr;gap:36px}
+      }
+      @media (max-width:680px){
+        .wrap{width:calc(100% - 32px)}
+        .nav{gap:6px 8px;padding:10px 12px 8px 14px;top:10px;border-radius:28px;flex-wrap:wrap}
+        .brand{font-size:1.02rem}
+        .brand-mark{width:34px;height:34px;border-radius:11px}
+        .nav .btn{padding:8px 16px;margin-left:auto}
+        .nav-links{order:3;width:100%;justify-content:center;margin:2px 0 2px}
+        .nav-links a{padding:7px 11px;font-size:.92rem}
+        .section{padding-top:56px}
+        .bento,.project-grid,.skills-grid{grid-template-columns:1fr}
+        .bento .about-main{grid-column:auto}
+        .feature-list{grid-template-columns:1fr}
+        .featured-body{padding:30px 24px}
+        .speech{max-width:190px;font-size:.9rem;top:14px;left:14px}
+        .badge-a{right:8px;top:74px}
+        .badge-b{left:8px;bottom:44px}
+        .art-card{box-shadow:8px 10px 0 var(--pink),var(--shadow)}
+        .contact{padding:48px 20px 44px;border-radius:30px}
+        footer{justify-content:center;text-align:center}
+      }
+      @media (prefers-reduced-motion:reduce){
+        html{scroll-behavior:auto}
+        *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+        .reveal{opacity:1;transform:none}
+        .marquee-track{animation:none;flex-wrap:wrap;width:auto}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <!-- Nav -->
+      <header class="nav">
+        <a class="brand" href="#top" aria-label="Mehakdeep Kaur — Home">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>Mehakdeep Kaur</span>
+        </a>
+        <nav class="nav-links" aria-label="Portfolio Sections">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#journey">Journey</a>
+        </nav>
+        <a class="btn btn-primary btn-small" href="#contact">Say Hello</a>
+      </header>
+
+      <!-- Hero -->
+      <main id="top">
+        <section class="hero" aria-label="Introduction">
+          <span class="doodle doodle-star" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6Z"/></svg></span>
+          <span class="doodle doodle-plus" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg></span>
+          <span class="doodle doodle-ring" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"><circle cx="21" cy="21" r="17"/></svg></span>
+          <span class="doodle doodle-squig" aria-hidden="true"><svg width="76" height="18" viewBox="0 0 76 18" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M3 12q9-11 18 0t18 0 18 0 16-2"/></svg></span>
+          <div>
+            <span class="pill"><span class="dot" aria-hidden="true"></span><span class="greeting" id="greeting">Sat Sri Akal!</span><span class="pill-sep" aria-hidden="true">·</span>Open To Entry-Level Software Roles</span>
+            <h1 aria-label="Hi, I'm Mehakdeep Kaur">
+              <span aria-hidden="true">
+                <span class="hi-line"><span class="wave">👋</span> Hi, I&rsquo;m</span>
+                <span class="name"><span class="ltr" style="--i:0">M</span><span class="ltr" style="--i:1">e</span><span class="ltr" style="--i:2">h</span><span class="ltr" style="--i:3">a</span><span class="ltr" style="--i:4">k</span><span class="ltr" style="--i:5">d</span><span class="ltr" style="--i:6">e</span><span class="ltr" style="--i:7">e</span><span class="ltr" style="--i:8">p</span></span>
+                <span class="surname">Kaur<svg class="squiggle" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9q14-8 28 0t28 0 28 0 28-2"/></svg></span>
+              </span>
+            </h1>
+            <p class="role">Mobile App Developer &amp; Creative Builder</p>
+            <p class="build-line">I turn small ideas into <span class="role-word" id="roleWord">voice-first apps</span></p>
+            <p class="hero-copy">
+              I am in the <strong>4th Semester of my MCA</strong> at Guru Nanak Dev University, Amritsar.
+              My favourite part of building? Taking a rough idea — a sketch, a voice note, a
+              <span class="what-if">&ldquo;what if?&rdquo;</span> — and shipping it as a real product with
+              <strong>React Native, TypeScript and Supabase</strong>. Latest one:
+              <strong>Sunara</strong>, my voice-first social app, now getting ready for the app stores.
+            </p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary" href="#projects">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"/><path d="m6 11 6 6 6-6"/></svg>
+                See My Projects
+              </a>
+              <a class="btn btn-soft" href="mailto:mehakgill2609@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+                Email Me
+              </a>
+              <span class="cta-note" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4c-6 1-11 6-12 13"/><path d="m3 13 4 5 4-4"/></svg>
+                psst — start with Sunara!
+              </span>
+            </div>
+            <div class="hero-facts">
+              <span class="fact">
+                <span class="chip-ico ico-lav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></svg></span>
+                MCA, GNDU Amritsar
+              </span>
+              <span class="fact">
+                <span class="chip-ico ico-peach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+                Led A Team Of 50
+              </span>
+              <span class="fact">
+                <span class="chip-ico ico-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/></svg></span>
+                4 Languages
+              </span>
+              <span class="fact">
+                <span class="chip-ico ico-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4Z"/><path d="M19 16.5l.8 2.2 2.2.8-2.2.8L19 22.5l-.8-2.2-2.2-.8 2.2-.8Z"/></svg></span>
+                7 Projects Built
+              </span>
+            </div>
+          </div>
+
+          <div class="hero-art">
+            <button class="speech" id="speechBubble" type="button" aria-live="polite">
+              <span class="speech-text" id="speechText">Sat Sri Akal! I build apps that feel friendly.</span>
+              <small aria-hidden="true">tap me for more ↻</small>
+            </button>
+            <span class="float-badge badge-c">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.7-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.7 12C19.5 16.4 12 21 12 21Z"/></svg>
+              Made In Amritsar
+            </span>
+            <span class="float-badge badge-a">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/></svg>
+              React Native
+            </span>
+            <span class="float-badge badge-b">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v3"/></svg>
+              Voice-First Apps
+            </span>
+            <div class="art-card" id="artCard">
+              <svg viewBox="0 0 540 520" role="img" aria-label="Cartoon illustration of Mehakdeep coding on a laptop with her cat beside her, a phone showing voice notes floating nearby">
+                <!-- Arch backdrop -->
+                <path d="M90 520 V240 a180 180 0 0 1 360 0 V520 Z" fill="#e9defc"/>
+                <path d="M90 520 V240 a180 180 0 0 1 360 0 V520" fill="none" stroke="#d9c8f2" stroke-width="3"/>
+                <circle cx="452" cy="104" r="34" fill="#ffe9a8"/>
+                <circle cx="452" cy="104" r="44" fill="none" stroke="#ffd98a" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+                <g class="cloud" fill="#ffffff" opacity=".95">
+                  <ellipse cx="118" cy="120" rx="42" ry="20"/><ellipse cx="146" cy="106" rx="30" ry="18"/>
+                </g>
+                <g class="cloud c2" fill="#ffffff" opacity=".8">
+                  <ellipse cx="408" cy="196" rx="34" ry="16"/><ellipse cx="430" cy="184" rx="24" ry="14"/>
+                </g>
+                <!-- Sparkles -->
+                <g fill="#f2b84b">
+                  <path class="sparkle" d="M84 218l4.5 11 11 4.5-11 4.5L84 249l-4.5-11-11-4.5 11-4.5Z"/>
+                  <path class="sparkle d1" d="M472 268l3.6 8.8 8.8 3.6-8.8 3.6-3.6 8.8-3.6-8.8-8.8-3.6 8.8-3.6Z"/>
+                  <path class="sparkle d2" d="M128 330l3.2 7.8 7.8 3.2-7.8 3.2-3.2 7.8-3.2-7.8-7.8-3.2 7.8-3.2Z"/>
+                  <path class="sparkle d3" d="M420 70l3 7.4 7.4 3-7.4 3-3 7.4-3-7.4-7.4-3 7.4-3Z"/>
+                </g>
+                <circle cx="70" cy="292" r="6" fill="#ff9db1"/>
+                <circle cx="486" cy="356" r="7" fill="#7db9e8"/>
+                <circle cx="104" cy="416" r="5" fill="#5fc9a7"/>
+
+                <!-- Floating phone with voice note -->
+                <g class="floaty">
+                  <rect x="52" y="352" width="86" height="142" rx="20" fill="#ffffff" stroke="#3d2c4e" stroke-width="3.5"/>
+                  <rect x="82" y="363" width="26" height="6" rx="3" fill="#e7dcf2"/>
+                  <circle cx="95" cy="398" r="17" fill="#ffd9e8"/>
+                  <path d="M95 388a10 10 0 0 1 10 10v4a10 10 0 0 1-20 0v-4a10 10 0 0 1 10-10Z" fill="#c05f9e"/>
+                  <g fill="#1f7a6d">
+                    <rect class="vbar" x="68" y="428" width="6" height="26" rx="3"/>
+                    <rect class="vbar" x="79" y="428" width="6" height="26" rx="3"/>
+                    <rect class="vbar" x="90" y="428" width="6" height="26" rx="3"/>
+                    <rect class="vbar" x="101" y="428" width="6" height="26" rx="3"/>
+                    <rect class="vbar" x="112" y="428" width="6" height="26" rx="3"/>
+                  </g>
+                  <rect x="66" y="466" width="58" height="8" rx="4" fill="#efe8ff"/>
+                </g>
+
+                <!-- Floating code bubble -->
+                <g class="floaty-slow">
+                  <rect x="398" y="300" width="104" height="66" rx="18" fill="#3d2c4e"/>
+                  <path d="M424 316l-13 11 13 11" fill="none" stroke="#ff9db1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M476 316l13 11-13 11" fill="none" stroke="#5fc9a7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M456 312l-12 30" stroke="#ffd98a" stroke-width="5" stroke-linecap="round"/>
+                </g>
+
+                <!-- Plant -->
+                <g>
+                  <path d="M452 520v-46h64v46Z" fill="#ffb59d"/>
+                  <path d="M448 474h72l-6 16h-60Z" fill="#e85d4a"/>
+                  <path d="M484 474c0-30-16-44-34-50 2 22 14 40 34 50Z" fill="#35b58a"/>
+                  <path d="M484 474c2-34 18-50 38-56-1 24-15 44-38 56Z" fill="#5fc9a7"/>
+                  <path d="M484 474c-2-28 4-46 14-60 8 16 4 42-14 60Z" fill="#1f7a6d"/>
+                </g>
+
+                <!-- Character -->
+                <g>
+                  <!-- Hair back -->
+                  <path d="M270 118c-66 0-102 46-102 112 0 72 12 146 28 202h148c16-56 28-130 28-202 0-66-36-112-102-112Z" fill="#3a2a33"/>
+                  <path d="M186 210c-4 62 2 128 16 188" fill="none" stroke="#5a4350" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+                  <path d="M354 210c4 62-2 128-16 188" fill="none" stroke="#5a4350" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+                  <!-- Body / sweater -->
+                  <path d="M196 520c2-72 16-118 42-138 10-8 20-12 32-12s22 4 32 12c26 20 40 66 42 138Z" fill="#a98fe0"/>
+                  <path d="M196 520c2-72 16-118 42-138 4-3 8-6 12-8-14 34-20 84-20 146Z" fill="#9780d4"/>
+                  <!-- Neck (shorter + wider, shadow under chin) -->
+                  <rect x="252" y="308" width="36" height="60" rx="15" fill="#eab086"/>
+                  <ellipse cx="270" cy="334" rx="21" ry="10" fill="#d99a6c" opacity=".55"/>
+                  <path d="M246 372c6 10 14 15 24 15s18-5 24-15l-8-14h-32Z" fill="#f2c29b"/>
+                  <!-- Long side locks, drawn BEHIND the face so they frame it instead of covering the cheeks -->
+                  <path d="M200 222c-9 72-5 146 13 212l31-8c-17-64-23-132-19-198Z" fill="#3a2a33"/>
+                  <path d="M340 222c9 72 5 146-13 212l-31-8c17-64 23-132 19-198Z" fill="#3a2a33"/>
+                  <!-- Face: full forehead, cheeks and rounded jaw, nothing over it -->
+                  <path d="M202 242c0-46 30-74 68-74s68 28 68 74c0 56-28 94-68 94s-68-38-68-94Z" fill="#f2c29b"/>
+                  <!-- Ears + earrings, fully visible outside the face -->
+                  <circle cx="200" cy="266" r="13" fill="#f2c29b"/>
+                  <circle cx="340" cy="266" r="13" fill="#f2c29b"/>
+                  <path d="M197 260q6 6 0 12M343 260q-6 6 0 12" fill="none" stroke="#d18d5f" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="200" cy="289" r="6" fill="#f2b84b"/>
+                  <circle cx="340" cy="289" r="6" fill="#f2b84b"/>
+                  <!-- Fringe: sits on the forehead, hairline clear of brows and eyes -->
+                  <path d="M200 260c-6-82 26-136 70-136s76 54 70 136c-4-40-16-66-36-78-14 18-40 24-60 14-20-8-32 8-38 32-3 12-5 22-6 32Z" fill="#3a2a33"/>
+                  <path d="M228 162c12-16 28-24 46-24" fill="none" stroke="#5a4350" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+                  <!-- Star hair clip, in the hair (not on the forehead) -->
+                  <path d="M326 188l4.2 9.6 10.4 1-7.8 7 2.4 10.2-9.2-5.4-9.2 5.4 2.4-10.2-7.8-7 10.4-1Z" fill="#ffd98a" stroke="#e8a83e" stroke-width="2" stroke-linejoin="round"/>
+                  <!-- Brows -->
+                  <path d="M220 243q14-9 28-3" fill="none" stroke="#3a2a33" stroke-width="4.5" stroke-linecap="round"/>
+                  <path d="M292 240q14-6 28 3" fill="none" stroke="#3a2a33" stroke-width="4.5" stroke-linecap="round"/>
+                  <!-- Eyes with lash lines -->
+                  <g class="eye">
+                    <ellipse cx="235" cy="264" rx="9.5" ry="12" fill="#33222e"/>
+                    <circle cx="238.5" cy="258.5" r="3.2" fill="#fff"/>
+                    <circle cx="232" cy="269" r="1.6" fill="#fff" opacity=".85"/>
+                  </g>
+                  <g class="eye">
+                    <ellipse cx="305" cy="264" rx="9.5" ry="12" fill="#33222e"/>
+                    <circle cx="308.5" cy="258.5" r="3.2" fill="#fff"/>
+                    <circle cx="302" cy="269" r="1.6" fill="#fff" opacity=".85"/>
+                  </g>
+                  <path d="M224 257q11-10 22-1M294 256q11-9 22 1" fill="none" stroke="#33222e" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M224 257l-7-5M316 257l7-5" stroke="#33222e" stroke-width="4" stroke-linecap="round"/>
+                  <!-- Nose, smile, cheeks -->
+                  <path d="M271 271q6 10 1 16-3 3-8 1" fill="none" stroke="#d18d5f" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M248 298q22 18 44 0" fill="none" stroke="#b04a3e" stroke-width="5.5" stroke-linecap="round"/>
+                  <path d="M262 311q8 4 16 0" fill="none" stroke="#e58a7a" stroke-width="3.5" stroke-linecap="round"/>
+                  <ellipse cx="219" cy="291" rx="14" ry="8.5" fill="#ff9db1" opacity=".65"/>
+                  <ellipse cx="321" cy="291" rx="14" ry="8.5" fill="#ff9db1" opacity=".65"/>
+                  <!-- Arms -->
+                  <path d="M212 414c-22 22-30 48-26 74l30 6c-2-24 4-44 16-60Z" fill="#9780d4"/>
+                  <path d="M328 414c22 22 30 48 26 74l-30 6c2-24-4-44-16-60Z" fill="#9780d4"/>
+                </g>
+
+                <!-- Laptop -->
+                <g>
+                  <rect x="196" y="428" width="148" height="92" rx="14" fill="#dff5ec" stroke="#3d2c4e" stroke-width="3.5"/>
+                  <rect x="196" y="428" width="148" height="24" rx="12" fill="#bfe9d8"/>
+                  <circle cx="212" cy="440" r="4.5" fill="#ff9db1"/>
+                  <circle cx="228" cy="440" r="4.5" fill="#ffd98a"/>
+                  <circle cx="244" cy="440" r="4.5" fill="#5fc9a7"/>
+                  <path d="M248 468l-16 14 16 14" fill="none" stroke="#7c5cbf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M292 468l16 14-16 14" fill="none" stroke="#e85d4a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M278 464l-14 36" stroke="#1f7a6d" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M182 520h176l-10-14H192Z" fill="#3d2c4e"/>
+                  <circle cx="196" cy="492" r="14" fill="#f2c29b"/>
+                  <circle cx="344" cy="492" r="14" fill="#f2c29b"/>
+                </g>
+
+                <!-- Cat -->
+                <g>
+                  <path class="tail" d="M392 500c26 2 44-12 46-34" fill="none" stroke="#f0a35e" stroke-width="13" stroke-linecap="round"/>
+                  <ellipse cx="368" cy="496" rx="38" ry="26" fill="#f6b97c"/>
+                  <circle cx="368" cy="456" r="30" fill="#f6b97c"/>
+                  <path d="M344 440l-4-22 20 12Z" fill="#f6b97c"/>
+                  <path d="M392 440l4-22-20 12Z" fill="#f6b97c"/>
+                  <path d="M346 434l-2-12 11 7Z" fill="#ffd9e8"/>
+                  <path d="M390 434l2-12-11 7Z" fill="#ffd9e8"/>
+                  <path d="M352 458q5 5 10 0M374 458q5 5 10 0" fill="none" stroke="#7a4a21" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M364 468h8l-4 5Z" fill="#e85d4a"/>
+                  <path d="M368 473q-2 6-9 5M368 473q2 6 9 5" fill="none" stroke="#7a4a21" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M332 466h-16M334 476l-15 4M404 466h16M402 476l15 4" stroke="#d18d5f" stroke-width="3" stroke-linecap="round"/>
+                  <ellipse cx="344" cy="472" rx="8" ry="5" fill="#ff9db1" opacity=".7"/>
+                  <ellipse cx="392" cy="472" rx="8" ry="5" fill="#ff9db1" opacity=".7"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- Marquee -->
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-track" id="marqueeTrack">
+            <div class="marquee-set">
+              <span>React Native</span><i class="m-lav"></i>
+              <span>TypeScript</span><i class="m-pink"></i>
+              <span>Expo</span><i class="m-mint"></i>
+              <span>Supabase</span><i class="m-butter"></i>
+              <span>Python</span><i class="m-sky"></i>
+              <span>Java</span><i class="m-lav"></i>
+              <span>SQL</span><i class="m-pink"></i>
+              <span>REST APIs</span><i class="m-mint"></i>
+              <span>Game Development</span><i class="m-butter"></i>
+              <span>Ethical Hacking</span><i class="m-sky"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- About -->
+        <section class="section" id="about" aria-label="About Mehakdeep">
+          <div class="section-head reveal">
+            <span class="kicker k-lav">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.7-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.7 12C19.5 16.4 12 21 12 21Z"/></svg>
+              About Me
+            </span>
+            <h2>Developer By Day, Builder At Heart</h2>
+            <p>I like taking an idea from a rough sketch to a real product people can open on their phones — screens, backend, login, chats and everything in between.</p>
+          </div>
+
+          <div class="bento">
+            <article class="card about-main reveal">
+              <span class="card-ico ico-lav">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+              </span>
+              <h3>What I Do</h3>
+              <p>Recently I built <strong>Sunara</strong>, a voice-first social app, completely on my own — the screens, the Supabase backend, login and signup, chats, and all the work needed to get it ready for the app stores.</p>
+              <p>I am now looking for an <strong>Entry-Level Software Development Role</strong> where I can learn on real work and keep improving, one release at a time.</p>
+              <ul class="now-list">
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span>Preparing Sunara For Android And iOS Store Release</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span>Finishing My MCA At GNDU, Amritsar</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span>Learning Game Development And Shipping Small Games</li>
+              </ul>
+            </article>
+
+            <article class="card reveal d1">
+              <span class="card-ico ico-peach">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg>
+              </span>
+              <h3>Leadership</h3>
+              <p>Core Convenor of <strong>Noor Mela</strong>, our department&rsquo;s Diwali festival at GNDU.</p>
+              <div class="stat-row">
+                <span><span class="big-num" style="color:var(--coral)">50</span><br /><span class="lbl">Students Led</span></span>
+                <span><span class="big-num" style="color:var(--lavender-deep)">32</span><br /><span class="lbl">Sponsors</span></span>
+                <span><span class="big-num" style="color:var(--teal)">₹1L</span><br /><span class="lbl">Raised</span></span>
+              </div>
+            </article>
+
+            <article class="card reveal d2">
+              <span class="card-ico ico-mint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+              </span>
+              <h3>Languages I Speak</h3>
+              <p>Four languages help me talk to users, teammates and sponsors with ease.</p>
+              <div class="lang-chips">
+                <span class="chip">English</span>
+                <span class="chip c-mint">Hindi</span>
+                <span class="chip c-peach">Punjabi</span>
+                <span class="chip c-sky">French (DELF A2)</span>
+              </div>
+            </article>
+
+            <article class="card reveal d1">
+              <span class="card-ico ico-sky">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4"/><circle cx="15.5" cy="10" r="1.1" fill="currentColor"/><circle cx="18" cy="13" r="1.1" fill="currentColor"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l1 4A2.4 2.4 0 0 0 7.4 16l1.7-1.7h5.8L16.6 16a2.4 2.4 0 0 0 4.3-1.4l1-4A4.7 4.7 0 0 0 17.3 5Z"/></svg>
+              </span>
+              <h3>Creative Side</h3>
+              <p>Games, design and performance keep my work playful — from a published pancake game to <strong>Miss Punjab 2026 Top 12</strong> and state-level Giddha.</p>
+            </article>
+
+            <article class="card reveal d2">
+              <span class="card-ico" style="background:var(--butter);color:#8a6d1a">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+              </span>
+              <h3>Based In Amritsar</h3>
+              <p>Studying at <strong>Guru Nanak Dev University</strong> and open to opportunities in India and abroad.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Projects -->
+        <section class="section" id="projects" aria-label="Projects">
+          <div class="section-head reveal">
+            <span class="kicker k-coral">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+              My Projects
+            </span>
+            <h2>Things I Have Built</h2>
+            <p>Real products, built end to end — a social app heading to the stores, a published game, and projects in AI, health, e-commerce, events and music.</p>
+          </div>
+
+          <div class="filters reveal" role="group" aria-label="Filter Projects">
+            <button class="filter-btn active" type="button" data-filter="all">All Projects</button>
+            <button class="filter-btn" type="button" data-filter="apps">Apps</button>
+            <button class="filter-btn" type="button" data-filter="games">Games</button>
+            <button class="filter-btn" type="button" data-filter="ai">AI &amp; APIs</button>
+            <button class="filter-btn" type="button" data-filter="web">Web</button>
+          </div>
+
+          <article class="featured reveal" data-category="apps">
+            <div class="featured-art" aria-hidden="true">
+              <div class="phone">
+                <div class="notch"></div>
+                <div class="avatar-row">
+                  <span class="avatar">S</span>
+                  <span style="flex:1">
+                    <span class="bar" style="display:block;width:72%"></span>
+                    <span class="bar short" style="display:block"></span>
+                  </span>
+                </div>
+                <div class="voice-note">
+                  <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5Z"/></svg></span>
+                  <span class="voice-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                </div>
+                <div class="bubble-line">
+                  <span class="bar" style="display:block;width:88%"></span>
+                  <span class="bar short" style="display:block;width:52%"></span>
+                </div>
+              </div>
+            </div>
+            <div class="featured-body">
+              <div class="tag-row">
+                <span class="chip c-pink">Featured Project</span>
+                <span class="chip c-mint">Preparing For Store Release</span>
+              </div>
+              <h3>Sunara</h3>
+              <p class="sub">Voice-First Social App · Android &amp; iOS</p>
+              <p>My biggest build so far — a social app where people share photos, videos, stories and voice notes. I made the screens, set up the Supabase backend, wrote the privacy policy, and configured the signup and password-reset emails myself.</p>
+              <ul class="feature-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Login, Signup And Email Confirmation</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Unique Usernames And Private Accounts</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Posts, Stories And Voice Notes</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Friend Requests And In-App Notifications</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Disappearing And PIN-Locked Chats</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Block, Report And Account Deletion</li>
+              </ul>
+              <div class="tech-row">
+                <span class="tech">TypeScript</span><span class="tech">React Native</span>
+                <span class="tech">Expo</span><span class="tech">Supabase</span>
+              </div>
+              <a class="project-link" href="https://github.com/mehakgill123/zenzo-site/tree/main/sunara" target="_blank" rel="noopener">View On GitHub
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <div class="project-grid">
+            <article class="card project reveal" data-category="games">
+              <div class="project-art art-peach">
+                <span class="live-badge"><span class="dot" aria-hidden="true"></span>Live Game</span>
+                <svg viewBox="0 0 120 120" role="img" aria-label="Cartoon stack of pancakes with a happy cat face">
+                  <ellipse cx="60" cy="100" rx="42" ry="9" fill="#ffffff" opacity=".85"/>
+                  <ellipse cx="60" cy="92" rx="38" ry="13" fill="#f0b26b"/>
+                  <ellipse cx="60" cy="80" rx="36" ry="13" fill="#f6c384"/>
+                  <ellipse cx="60" cy="68" rx="34" ry="13" fill="#f0b26b"/>
+                  <path d="M28 64q32-16 64 0q-4 12-14 8q-6 10-14 2q-8 8-14-2q-12 6-22-8Z" fill="#a35a2c"/>
+                  <rect x="50" y="40" width="20" height="13" rx="3" fill="#ffe9a8" transform="rotate(-7 60 46)"/>
+                  <circle cx="49" cy="70" r="3.4" fill="#5b3a1e"/>
+                  <circle cx="71" cy="70" r="3.4" fill="#5b3a1e"/>
+                  <path d="M54 78q6 5 12 0" fill="none" stroke="#5b3a1e" stroke-width="3" stroke-linecap="round"/>
+                  <ellipse cx="40" cy="77" rx="6" ry="3.6" fill="#ff9db1" opacity=".8"/>
+                  <ellipse cx="80" cy="77" rx="6" ry="3.6" fill="#ff9db1" opacity=".8"/>
+                  <path d="M38 52l-3-12 11 7ZM82 52l3-12-11 7Z" fill="#f0b26b"/>
+                </svg>
+              </div>
+              <div class="project-body">
+                <h3>Pawfect Pancakes</h3>
+                <p class="sub">Casual Web Game · Published</p>
+                <p>My first published game — a cute pancake-stacking game that went live on Playgama and itch.io, where it passed the content check and joined the New section.</p>
+                <div class="tech-row">
+                  <span class="tech">Game Development</span><span class="tech">Playgama</span><span class="tech">itch.io</span>
+                </div>
+                <a class="project-link" href="https://github.com/mehakgill123/zenzo-site/tree/main/pawfect-pancakes" target="_blank" rel="noopener">View On GitHub
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <article class="card project reveal d1" data-category="ai">
+              <div class="project-art art-sky">
+                <svg viewBox="0 0 120 120" role="img" aria-label="Cartoon shield with a friendly watching eye">
+                  <path d="M60 12 96 24v30c0 26-16 42-36 54C40 96 24 80 24 54V24Z" fill="#ffffff" stroke="#3d2c4e" stroke-width="3.5" stroke-linejoin="round"/>
+                  <path d="M60 22 86 31v23c0 20-12 33-26 42-14-9-26-22-26-42V31Z" fill="#d9efff"/>
+                  <path d="M36 58q24-20 48 0-24 20-48 0Z" fill="#ffffff" stroke="#2f6fb2" stroke-width="3.5" stroke-linejoin="round"/>
+                  <circle cx="60" cy="58" r="11" fill="#2f6fb2"/>
+                  <circle cx="60" cy="58" r="5" fill="#3d2c4e"/>
+                  <circle cx="64" cy="54" r="2.6" fill="#fff"/>
+                  <path d="M44 42l-4-6M60 38V30M76 42l4-6" stroke="#2f6fb2" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="project-body">
+                <h3>Vision Guard</h3>
+                <p class="sub">Object Detection Using An IP Webcam</p>
+                <p>An object detection project that uses an IP webcam to detect objects in real time, made for continuous monitoring — my hands-on step into computer vision.</p>
+                <div class="tech-row">
+                  <span class="tech">Object Detection</span><span class="tech">Python</span><span class="tech">Monitoring</span>
+                </div>
+                <a class="project-link" href="https://github.com/mehakgill123/DEEPVISION-AI" target="_blank" rel="noopener">View On GitHub
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <article class="card project reveal" data-category="apps">
+              <div class="project-art art-lav">
+                <svg viewBox="0 0 120 120" role="img" aria-label="Cartoon calendar with party bunting">
+                  <path d="M14 26q23 14 46 0t46 0" fill="none" stroke="#7c5cbf" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M26 31l7 12 6-10ZM52 34l7 12 6-11ZM78 31l7 12 6-10Z" fill="#ff9db1"/>
+                  <rect x="28" y="42" width="64" height="62" rx="12" fill="#ffffff" stroke="#3d2c4e" stroke-width="3.5"/>
+                  <path d="M28 54a12 12 0 0 1 12-12h40a12 12 0 0 1 12 12v8H28Z" fill="#b388e6"/>
+                  <path d="M44 36v12M76 36v12" stroke="#3d2c4e" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="44" cy="76" r="4" fill="#ffd9e8"/><circle cx="60" cy="76" r="4" fill="#dff5ec"/><circle cx="76" cy="76" r="4" fill="#fff0bd"/>
+                  <circle cx="44" cy="90" r="4" fill="#d9efff"/><circle cx="60" cy="90" r="6" fill="#e85d4a"/>
+                  <path d="M57.5 90l2 2 3.5-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="76" cy="90" r="4" fill="#efe8ff"/>
+                </svg>
+              </div>
+              <div class="project-body">
+                <h3>Vibe Crafters</h3>
+                <p class="sub">Event Management App</p>
+                <p>An app for planning events and keeping track of the schedule and the people involved — inspired by running real festivals on campus.</p>
+                <div class="tech-row">
+                  <span class="tech">Mobile App</span><span class="tech">Event Planning</span><span class="tech">Scheduling</span>
+                </div>
+                <a class="project-link" href="https://github.com/mehakgill123/VIBECRAFTERS" target="_blank" rel="noopener">View On GitHub
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <article class="card project reveal d1" data-category="ai">
+              <div class="project-art art-mint">
+                <svg viewBox="0 0 120 120" role="img" aria-label="Cartoon headphones with floating music notes">
+                  <path d="M30 78V58a30 30 0 0 1 60 0v20" fill="none" stroke="#1f7a6d" stroke-width="9" stroke-linecap="round"/>
+                  <rect x="18" y="68" width="24" height="36" rx="11" fill="#35b58a" stroke="#3d2c4e" stroke-width="3.5"/>
+                  <rect x="78" y="68" width="24" height="36" rx="11" fill="#35b58a" stroke="#3d2c4e" stroke-width="3.5"/>
+                  <circle cx="30" cy="86" r="5" fill="#dff5ec"/>
+                  <circle cx="90" cy="86" r="5" fill="#dff5ec"/>
+                  <g fill="#c05f9e">
+                    <path d="M58 30v22" stroke="#c05f9e" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M58 30q10-4 14 3-7 5-14 3Z"/>
+                    <ellipse cx="52" cy="54" rx="7" ry="5.4" transform="rotate(-14 52 54)"/>
+                  </g>
+                  <g fill="#e8a83e">
+                    <path d="M92 22v16" stroke="#e8a83e" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M92 22q8-3 11 2.4-5.6 4-11 2.4Z"/>
+                    <ellipse cx="87" cy="40" rx="6" ry="4.6" transform="rotate(-14 87 40)"/>
+                  </g>
+                  <path d="M44 86q4 4 8 0M68 86q4 4 8 0" fill="none" stroke="#1f7a6d" stroke-width="3.4" stroke-linecap="round"/>
+                  <path d="M54 96q6 5 12 0" fill="none" stroke="#1f7a6d" stroke-width="3.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="project-body">
+                <h3>AuraTunes</h3>
+                <p class="sub">Mood-Based Music Playlists</p>
+                <p>Suggests YouTube playlists based on the user&rsquo;s mood, using an external API for the recommendations — music that matches how you feel.</p>
+                <div class="tech-row">
+                  <span class="tech">API Integration</span><span class="tech">YouTube API</span><span class="tech">Recommendations</span>
+                </div>
+                <a class="project-link" href="https://github.com/mehakgill123/Aura-Tunes" target="_blank" rel="noopener">View On GitHub
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <article class="card project reveal" data-category="apps ai web">
+              <div class="project-art art-peach">
+                <svg viewBox="0 0 120 120" role="img" aria-label="Cartoon heart with a heartbeat line across it">
+                  <path d="M60 102S22 78 22 50a20 20 0 0 1 38-9 20 20 0 0 1 38 9c0 28-38 52-38 52Z" fill="#ff8fab" stroke="#3d2c4e" stroke-width="3.5" stroke-linejoin="round"/>
+                  <path d="M34 58h14l6-14 10 26 7-12h15" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="45" cy="40" r="3.2" fill="#3d2c4e"/>
+                  <circle cx="75" cy="40" r="3.2" fill="#3d2c4e"/>
+                  <ellipse cx="36" cy="50" rx="6" ry="3.8" fill="#ffd9e8" opacity=".9"/>
+                  <ellipse cx="84" cy="50" rx="6" ry="3.8" fill="#ffd9e8" opacity=".9"/>
+                  <path d="M96 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#f2b84b"/>
+                  <path d="M20 26l1.6 4 4 1.6-4 1.6L20 37l-1.6-3.8-4-1.6 4-1.6Z" fill="#5fc9a7"/>
+                </svg>
+              </div>
+              <div class="project-body">
+                <h3>Cardio Care AI</h3>
+                <p class="sub">Hospital Appointment Website</p>
+                <p>A website for booking hospital appointments and suggesting doctors, built with a React frontend and a Django backend — my step into building for health and wellbeing.</p>
+                <div class="tech-row">
+                  <span class="tech">React</span><span class="tech">Vite</span><span class="tech">Django</span><span class="tech">Full-Stack</span>
+                </div>
+                <a class="project-link" href="https://github.com/mehakgill123/CARDIO-CARE-AI" target="_blank" rel="noopener">View On GitHub
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <article class="card project reveal d1" data-category="web">
+              <div class="project-art art-lav">
+                <svg viewBox="0 0 120 120" role="img" aria-label="Cartoon shopping bag with a smiling face">
+                  <path d="M44 42V34a16 16 0 0 1 32 0v8" fill="none" stroke="#7c5cbf" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M28 42h64l-5 58a10 10 0 0 1-10 9H43a10 10 0 0 1-10-9Z" fill="#ffffff" stroke="#3d2c4e" stroke-width="3.5" stroke-linejoin="round"/>
+                  <path d="M28 42h64l-2 22H30Z" fill="#ffd9e8"/>
+                  <circle cx="48" cy="78" r="3.6" fill="#3d2c4e"/>
+                  <circle cx="72" cy="78" r="3.6" fill="#3d2c4e"/>
+                  <path d="M52 88q8 7 16 0" fill="none" stroke="#3d2c4e" stroke-width="3.4" stroke-linecap="round"/>
+                  <ellipse cx="39" cy="87" rx="6" ry="3.8" fill="#ff9db1" opacity=".8"/>
+                  <ellipse cx="81" cy="87" rx="6" ry="3.8" fill="#ff9db1" opacity=".8"/>
+                  <path d="M96 24l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#f2b84b"/>
+                  <circle cx="20" cy="70" r="5" fill="#5fc9a7"/>
+                  <circle cx="102" cy="82" r="4" fill="#7db9e8"/>
+                </svg>
+              </div>
+              <div class="project-body">
+                <h3>DRIPBONE</h3>
+                <p class="sub">E-Commerce Website</p>
+                <p>An e-commerce website I built with plain HTML and CSS — designing the storefront layout, product presentation and styling from scratch, without any framework.</p>
+                <div class="tech-row">
+                  <span class="tech">HTML</span><span class="tech">CSS</span><span class="tech">E-Commerce</span><span class="tech">Web Design</span>
+                </div>
+                <a class="project-link" href="https://github.com/mehakgill123/DRIPBONE" target="_blank" rel="noopener">View On GitHub
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="section" id="skills" aria-label="Skills">
+          <div class="section-head reveal">
+            <span class="kicker k-teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg>
+              My Skills
+            </span>
+            <h2>Tools In My Backpack</h2>
+            <p>Everything here has been used in a real project, a course, or a campus event — hover a chip, they like attention.</p>
+          </div>
+
+          <div class="skills-grid">
+            <article class="card skill-card reveal">
+              <span class="card-ico ico-lav">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+              </span>
+              <h3>Mobile &amp; Backend</h3>
+              <p>The stack behind Sunara, from screens to database.</p>
+              <div class="skill-chips">
+                <span class="chip">TypeScript</span><span class="chip">JavaScript</span>
+                <span class="chip">React Native</span><span class="chip">React</span><span class="chip">Expo</span>
+                <span class="chip">Supabase</span><span class="chip">Django</span><span class="chip">SQL</span>
+                <span class="chip">REST APIs</span>
+              </div>
+            </article>
+
+            <article class="card skill-card reveal d1">
+              <span class="card-ico ico-mint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg>
+              </span>
+              <h3>Programming &amp; Web</h3>
+              <p>Core languages plus the web basics every developer needs.</p>
+              <div class="skill-chips">
+                <span class="chip c-mint">Python</span><span class="chip c-mint">Java</span>
+                <span class="chip c-mint">HTML</span><span class="chip c-mint">CSS</span>
+                <span class="chip c-mint">API Integration</span><span class="chip c-mint">Basic Game Development</span>
+              </div>
+            </article>
+
+            <article class="card skill-card reveal">
+              <span class="card-ico ico-peach">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.8 4-2.1 7-5.2 7-9.8V5.8Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>
+              </span>
+              <h3>Tools &amp; Security</h3>
+              <p>Version control, security fundamentals and computer vision.</p>
+              <div class="skill-chips">
+                <span class="chip c-peach">Git</span><span class="chip c-peach">GitHub</span>
+                <span class="chip c-peach">Ethical Hacking Fundamentals</span>
+                <span class="chip c-peach">Real-Time Object Detection</span>
+              </div>
+            </article>
+
+            <article class="card skill-card reveal d1">
+              <span class="card-ico ico-sky">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+              </span>
+              <h3>Professional Strengths</h3>
+              <p>Proven while leading Noor Mela and shipping Sunara solo.</p>
+              <div class="skill-chips">
+                <span class="chip c-sky">Project Ownership</span><span class="chip c-sky">Team Leadership</span>
+                <span class="chip c-sky">Client-Facing Communication</span><span class="chip c-sky">Problem-Solving</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Journey -->
+        <section class="section" id="journey" aria-label="Education And Journey">
+          <div class="section-head reveal">
+            <span class="kicker k-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+              My Journey
+            </span>
+            <h2>Education &amp; Milestones</h2>
+            <p>From BCA classrooms to leading a festival and preparing an app for the stores.</p>
+          </div>
+
+          <div class="journey">
+            <ol class="timeline reveal">
+              <li>
+                <span class="t-dot" style="color:var(--lavender-deep)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></svg>
+                </span>
+                <h3>Master Of Computer Applications (MCA)</h3>
+                <p class="when" style="color:var(--lavender-deep)">Guru Nanak Dev University, Amritsar · Pursuing, 4th Semester</p>
+                <p>Deepening my skills in software development while building and shipping real products alongside my studies.</p>
+              </li>
+              <li>
+                <span class="t-dot" style="color:var(--coral)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+                </span>
+                <h3>Core Convenor — Noor Mela</h3>
+                <p class="when" style="color:var(--coral)">Technical Student Society, GNDU · Diwali Festival</p>
+                <p>Led a team of 50 students to plan and run our department&rsquo;s festival — planning, scheduling, sponsor outreach and coordination on the day. We brought in 32 sponsors and raised around ₹1,00,000.</p>
+              </li>
+              <li>
+                <span class="t-dot" style="color:var(--teal)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+                </span>
+                <h3>Bachelor Of Computer Applications (BCA)</h3>
+                <p class="when" style="color:var(--teal)">Guru Nanak Dev University, Amritsar</p>
+                <p>Built my foundation in programming, databases and computer science fundamentals.</p>
+              </li>
+              <li>
+                <span class="t-dot" style="color:#2f6fb2">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+                </span>
+                <h3>12th Grade (Non-Medical) — 76%</h3>
+                <p class="when" style="color:#2f6fb2">Sri Guru Harkrishan Sr. Sec. Public School, Amritsar</p>
+                <p>Physics, chemistry and mathematics — where the problem-solving habit began.</p>
+              </li>
+            </ol>
+
+            <div class="side-stack">
+              <article class="card cert-card reveal d1">
+                <span class="card-ico" style="background:var(--butter);color:#8a6d1a">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
+                </span>
+                <h3>Certifications</h3>
+                <ul class="cert-list">
+                  <li>
+                    <span class="medal" style="background:var(--peach);color:var(--coral)">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4"/><circle cx="15.5" cy="10" r="1.1" fill="currentColor"/><circle cx="18" cy="13" r="1.1" fill="currentColor"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l1 4A2.4 2.4 0 0 0 7.4 16l1.7-1.7h5.8L16.6 16a2.4 2.4 0 0 0 4.3-1.4l1-4A4.7 4.7 0 0 0 17.3 5Z"/></svg>
+                    </span>
+                    Game Development Course — Tutedude
+                  </li>
+                  <li>
+                    <span class="medal" style="background:var(--mint);color:var(--teal)">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.8 4-2.1 7-5.2 7-9.8V5.8Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>
+                    </span>
+                    Ethical Hacking Course — Tutedude
+                  </li>
+                </ul>
+              </article>
+
+              <article class="card achieve-card reveal d2">
+                <span class="card-ico" style="background:var(--pink);color:#b03a63">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7l-5.4 2.9 1.1-6L3.2 9.4l6.1-.8Z"/></svg>
+                </span>
+                <h3>Achievements</h3>
+                <ul class="cert-list">
+                  <li>
+                    <span class="medal" style="background:var(--pink);color:#b03a63">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg>
+                    </span>
+                    Miss Punjab 2026 — Top 12
+                  </li>
+                  <li>
+                    <span class="medal" style="background:var(--lavender);color:var(--lavender-deep)">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>
+                    </span>
+                    Giddha (Traditional Punjabi Dance) — 3rd Place, State Level
+                  </li>
+                  <li>
+                    <span class="medal" style="background:var(--sky);color:#2f6fb2">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/><path d="M3 12h18"/></svg>
+                    </span>
+                    University-Level Sports Event Wins
+                  </li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="contact reveal" id="contact" aria-label="Contact Mehakdeep">
+          <svg class="sparkle-abs" style="top:34px;left:44px" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path class="sparkle" d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4Z" fill="#f2b84b"/></svg>
+          <svg class="sparkle-abs" style="bottom:44px;right:52px" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path class="sparkle d2" d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4Z" fill="#ff9db1"/></svg>
+          <svg class="sparkle-abs" style="top:56px;right:70px" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path class="sparkle d1" d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4Z" fill="#5fc9a7"/></svg>
+          <h2>Let&rsquo;s Build Something <span class="hl">Friendly</span> Together</h2>
+          <p>I am looking for an entry-level software development role where I can learn on real work. If my projects caught your eye, my inbox is open.</p>
+          <div class="contact-ctas">
+            <a class="btn btn-primary" href="mailto:mehakgill2609@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+              mehakgill2609@gmail.com
+            </a>
+            <button class="btn btn-soft" type="button" id="copyEmail">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Email
+            </button>
+            <a class="btn btn-soft" href="https://www.linkedin.com/in/mehak-gill-4436b31b3" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3ZM9.5 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21h-4Z"/></svg>
+              LinkedIn
+            </a>
+            <a class="btn btn-soft" href="https://github.com/mehakgill123" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.4 4.7-4.6 4.9.4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>© 2026 Mehakdeep Kaur · Amritsar, Punjab</span>
+        <span class="foot-links">
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#top">Back To Top ↑</a>
+        </span>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Email Copied — Talk Soon!</div>
+
+    <script>
+      (function () {
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* Duplicate marquee set for a seamless loop */
+        var track = document.getElementById("marqueeTrack");
+        if (track && !reduceMotion) {
+          track.appendChild(track.children[0].cloneNode(true));
+        }
+
+        /* Project filters */
+        var filterBtns = document.querySelectorAll(".filter-btn");
+        var projects = document.querySelectorAll("[data-category]");
+        filterBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            filterBtns.forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            var filter = btn.getAttribute("data-filter");
+            projects.forEach(function (card) {
+              var categories = (card.getAttribute("data-category") || "").split(/\s+/);
+              var show = filter === "all" || categories.indexOf(filter) !== -1;
+              card.classList.toggle("hide", !show);
+              if (show && !reduceMotion) {
+                card.classList.remove("pop");
+                void card.offsetWidth;
+                card.classList.add("pop");
+              }
+            });
+          });
+        });
+
+        /* Creative intro: rotating greetings in her four languages */
+        var greeting = document.getElementById("greeting");
+        var greetings = ["Sat Sri Akal!", "Hello!", "Namaste!", "Bonjour!"];
+        var greetingIndex = 0;
+        if (greeting && !reduceMotion) {
+          window.setInterval(function () {
+            if (document.hidden) return;
+            greeting.classList.add("swap-out");
+            window.setTimeout(function () {
+              greetingIndex = (greetingIndex + 1) % greetings.length;
+              greeting.textContent = greetings[greetingIndex];
+              greeting.classList.remove("swap-out");
+            }, 300);
+          }, 3200);
+        }
+
+        /* Creative intro: rotating "I turn small ideas into ..." sticker */
+        var roleWord = document.getElementById("roleWord");
+        var roleWords = [
+          { text: "voice-first apps", bg: "#dff5ec", fg: "#1f7a6d" },
+          { text: "playful games", bg: "#ffe7d6", fg: "#c24a35" },
+          { text: "AI-powered tools", bg: "#efe8ff", fg: "#7c5cbf" },
+          { text: "friendly websites", bg: "#d9efff", fg: "#2f6fb2" }
+        ];
+        var roleIndex = 0;
+        if (roleWord && !reduceMotion) {
+          window.setInterval(function () {
+            if (document.hidden) return;
+            roleWord.classList.add("swap-out");
+            window.setTimeout(function () {
+              roleIndex = (roleIndex + 1) % roleWords.length;
+              roleWord.textContent = roleWords[roleIndex].text;
+              roleWord.style.background = roleWords[roleIndex].bg;
+              roleWord.style.color = roleWords[roleIndex].fg;
+              roleWord.classList.remove("swap-out");
+            }, 300);
+          }, 2600);
+        }
+
+        /* Creative intro: tappable speech bubble with a sparkle burst */
+        var speechBubble = document.getElementById("speechBubble");
+        var speechText = document.getElementById("speechText");
+        var speechLines = [
+          "Sat Sri Akal! I build apps that feel friendly.",
+          "Right now I am shipping Sunara to the app stores.",
+          "I speak 4 languages — code is my fifth!",
+          "Apps, games, AI tools... I love building it all.",
+          "Fun fact: I once led a team of 50 at Noor Mela."
+        ];
+        var speechIndex = 0;
+        function sparkleBurst(originEl) {
+          if (reduceMotion || !originEl || !originEl.animate) return;
+          var host = originEl.closest(".hero-art");
+          if (!host) return;
+          var hostRect = host.getBoundingClientRect();
+          var rect = originEl.getBoundingClientRect();
+          var cx = rect.left - hostRect.left + rect.width / 2;
+          var cy = rect.top - hostRect.top + rect.height / 2;
+          var glyphs = ["✦", "♥", "✿", "●"];
+          var colors = ["#f2b84b", "#ff9db1", "#5fc9a7", "#b388e6", "#7db9e8", "#e85d4a"];
+          for (var i = 0; i < 16; i++) {
+            var particle = document.createElement("span");
+            particle.className = "burst-particle";
+            particle.setAttribute("aria-hidden", "true");
+            particle.textContent = glyphs[i % glyphs.length];
+            particle.style.left = cx + "px";
+            particle.style.top = cy + "px";
+            particle.style.color = colors[i % colors.length];
+            particle.style.fontSize = (11 + Math.random() * 13) + "px";
+            host.appendChild(particle);
+            var angle = (Math.PI * 2 * i) / 16 + Math.random() * 0.5;
+            var distance = 62 + Math.random() * 78;
+            var dx = Math.cos(angle) * distance;
+            var dy = Math.sin(angle) * distance - 26;
+            var animation = particle.animate([
+              { transform: "translate(-50%,-50%) scale(.4) rotate(0deg)", opacity: 1 },
+              { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) scale(1.15) rotate(" + (Math.random() * 220 - 110) + "deg)", opacity: 0 }
+            ], { duration: 780 + Math.random() * 320, easing: "cubic-bezier(.22,1,.36,1)" });
+            (function (el, anim) {
+              anim.onfinish = function () { el.remove(); };
+              window.setTimeout(function () { el.remove(); }, 1400);
+            })(particle, animation);
+          }
+        }
+        function nextSpeech(originEl) {
+          speechIndex = (speechIndex + 1) % speechLines.length;
+          if (speechText) {
+            speechText.classList.add("swap-out");
+            window.setTimeout(function () {
+              speechText.textContent = speechLines[speechIndex];
+              speechText.classList.remove("swap-out");
+            }, reduceMotion ? 0 : 200);
+          }
+          sparkleBurst(originEl || speechBubble);
+        }
+        if (speechBubble) {
+          speechBubble.addEventListener("click", function () { nextSpeech(speechBubble); });
+        }
+        var heroArtCard = document.getElementById("artCard");
+        if (heroArtCard) {
+          heroArtCard.addEventListener("click", function () { nextSpeech(heroArtCard); });
+        }
+
+        /* Gentle tilt on the hero cartoon card */
+        var artCard = document.getElementById("artCard");
+        if (artCard && !reduceMotion && window.matchMedia("(hover: hover)").matches) {
+          artCard.addEventListener("mousemove", function (e) {
+            var rect = artCard.getBoundingClientRect();
+            var x = (e.clientX - rect.left) / rect.width - 0.5;
+            var y = (e.clientY - rect.top) / rect.height - 0.5;
+            artCard.style.transform = "perspective(900px) rotateY(" + (x * 6) + "deg) rotateX(" + (-y * 6) + "deg)";
+          });
+          artCard.addEventListener("mouseleave", function () {
+            artCard.style.transform = "";
+          });
+        }
+
+        /* Copy email */
+        var copyBtn = document.getElementById("copyEmail");
+        var toast = document.getElementById("toast");
+        var toastTimer = null;
+        function showToast(message) {
+          toast.textContent = message;
+          toast.classList.add("show");
+          window.clearTimeout(toastTimer);
+          toastTimer = window.setTimeout(function () {
+            toast.classList.remove("show");
+          }, 2600);
+        }
+        if (copyBtn) {
+          copyBtn.addEventListener("click", function () {
+            var email = "mehakgill2609@gmail.com";
+            function fallback() {
+              var ta = document.createElement("textarea");
+              ta.value = email;
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              try {
+                document.execCommand("copy");
+                showToast("Email Copied — Talk Soon!");
+              } catch (err) {
+                showToast(email);
+              }
+              document.body.removeChild(ta);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(email).then(function () {
+                showToast("Email Copied — Talk Soon!");
+              }, fallback);
+            } else {
+              fallback();
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
